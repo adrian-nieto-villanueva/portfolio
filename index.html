@@ -1,0 +1,530 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="description" content="Adrián Nieto Villanueva — Business Intelligence &amp; AI Builder. Selected work in LLM systems, analytics and full-stack products.">
+<title>Adrián Nieto — Business Intelligence &amp; AI Builder</title>
+</head>
+<body>
+<style>
+  :root{
+    --ink:#17181C; --ink-2:#23252B; --paper:#E9E9E1; --paper-2:#F1F1EB;
+    --slate:#5C5F5A; --line:#CFCFC4; --line-dk:#33353C;
+    --accent:#2B41E8; --accent-lo:#5566F5; --paper-dim:#B9BBB2;
+    --mono:"SF Mono","Cascadia Code",ui-monospace,Menlo,Consolas,monospace;
+    --sans:-apple-system,BlinkMacSystemFont,"Segoe UI","Helvetica Neue",Arial,sans-serif;
+  }
+  *{box-sizing:border-box;}
+  html{scroll-behavior:smooth;}
+  body{margin:0;background:var(--paper);color:var(--ink);font-family:var(--sans);
+    font-size:16px;line-height:1.6;-webkit-font-smoothing:antialiased;text-rendering:optimizeLegibility;}
+  a{color:inherit;}
+  .wrap{max-width:1120px;margin:0 auto;padding:0 28px;}
+  .mono{font-family:var(--mono);}
+  .tnum{font-variant-numeric:tabular-nums;}
+
+  /* ---------- top bar ---------- */
+  .bar{position:sticky;top:0;z-index:40;background:rgba(233,233,225,.82);
+    backdrop-filter:blur(8px);border-bottom:1px solid var(--line);}
+  .bar .wrap{display:flex;align-items:center;justify-content:space-between;height:58px;}
+  .mark{font-weight:800;letter-spacing:-.02em;font-size:1.02rem;}
+  .mark b{color:var(--accent);}
+  .bar-right{display:flex;align-items:center;gap:24px;}
+  .nav{display:flex;gap:26px;font-family:var(--mono);font-size:.76rem;text-transform:uppercase;letter-spacing:.13em;}
+  .nav a{text-decoration:none;color:var(--slate);transition:color .18s;}
+  .nav a:hover{color:var(--ink);}
+  .nav a:focus-visible,.btn:focus-visible,.chip:focus-visible,.langtoggle button:focus-visible,.clink:focus-visible{outline:2px solid var(--accent);outline-offset:3px;}
+  @media(max-width:640px){.nav{display:none;}}
+
+  .langtoggle{display:inline-flex;border:1px solid var(--line);flex:none;}
+  .langtoggle button{font-family:var(--mono);font-size:.7rem;letter-spacing:.12em;background:none;border:0;
+    color:var(--slate);padding:6px 11px;cursor:pointer;transition:.15s;}
+  .langtoggle button.on{background:var(--ink);color:var(--paper);}
+  .langtoggle button:not(.on):hover{color:var(--ink);}
+
+  /* ---------- hero ---------- */
+  .hero{background:var(--ink);color:var(--paper);position:relative;overflow:hidden;}
+  .hero::before{content:"";position:absolute;inset:0;pointer-events:none;opacity:.5;
+    background-image:linear-gradient(var(--line-dk) 1px,transparent 1px),linear-gradient(90deg,var(--line-dk) 1px,transparent 1px);
+    background-size:64px 64px;mask-image:radial-gradient(120% 90% at 78% 8%,#000 0%,transparent 72%);}
+  .hero .wrap{position:relative;padding:74px 28px 68px;}
+  .greet{font-family:var(--mono);font-size:.82rem;color:var(--paper-dim);letter-spacing:.02em;
+    display:flex;align-items:center;gap:10px;margin-bottom:34px;flex-wrap:wrap;}
+  .greet .gw{color:var(--paper);min-width:6.5ch;display:inline-block;transition:opacity .34s ease;}
+  .greet .dot{width:7px;height:7px;border-radius:50%;background:var(--accent-lo);box-shadow:0 0 0 4px rgba(85,102,245,.18);}
+  h1.head{font-size:clamp(2.5rem,6.6vw,5.5rem);line-height:.98;letter-spacing:-.035em;font-weight:800;
+    margin:0 0 30px;max-width:16ch;text-wrap:balance;}
+  h1.head em{font-style:normal;color:var(--accent-lo);}
+  .lede{font-size:clamp(1.05rem,1.7vw,1.28rem);color:#D7D8D2;max-width:56ch;margin:0 0 44px;line-height:1.55;}
+  .lede .u{color:var(--paper);border-bottom:2px solid var(--accent-lo);padding-bottom:1px;}
+  .cta{display:flex;gap:14px;flex-wrap:wrap;}
+  .btn{font-family:var(--mono);font-size:.78rem;letter-spacing:.1em;text-transform:uppercase;text-decoration:none;
+    padding:13px 20px;border:1px solid var(--line-dk);color:var(--paper);transition:.18s;}
+  .btn.solid{background:var(--accent);border-color:var(--accent);}
+  .btn:hover{border-color:var(--accent-lo);transform:translateY(-1px);}
+  .btn.solid:hover{background:var(--accent-lo);}
+
+  /* ---------- readout strip ---------- */
+  .readout{border-top:1px solid var(--line-dk);margin-top:56px;
+    display:grid;grid-template-columns:repeat(4,1fr);}
+  .stat{padding:26px 22px 24px;border-right:1px solid var(--line-dk);}
+  .stat:last-child{border-right:0;}
+  .stat .n{font-size:clamp(1.7rem,3vw,2.5rem);font-weight:800;letter-spacing:-.02em;line-height:1;}
+  .stat .n span{color:var(--accent-lo);}
+  .stat .l{font-family:var(--mono);font-size:.68rem;text-transform:uppercase;letter-spacing:.13em;
+    color:var(--paper-dim);margin-top:12px;line-height:1.4;}
+  @media(max-width:720px){.readout{grid-template-columns:repeat(2,1fr);}
+    .stat:nth-child(2){border-right:0;}.stat:nth-child(1),.stat:nth-child(2){border-bottom:1px solid var(--line-dk);}}
+
+  /* ---------- section frame ---------- */
+  section{padding:82px 0;border-bottom:1px solid var(--line);}
+  .eyebrow{font-family:var(--mono);font-size:.74rem;text-transform:uppercase;letter-spacing:.2em;color:var(--accent);
+    display:flex;align-items:center;gap:12px;margin:0 0 8px;}
+  .eyebrow::before{content:"";width:26px;height:1px;background:var(--accent);}
+  h2.sec{font-size:clamp(1.7rem,3.4vw,2.6rem);letter-spacing:-.025em;font-weight:800;margin:0 0 8px;line-height:1.04;}
+  .sec-note{color:var(--slate);max-width:54ch;margin:0 0 40px;}
+
+  /* ---------- work groups ---------- */
+  .group-label{font-family:var(--mono);font-size:.76rem;text-transform:uppercase;letter-spacing:.16em;
+    color:var(--slate);display:flex;justify-content:space-between;align-items:baseline;gap:12px;
+    padding-bottom:12px;border-bottom:1px solid var(--line);margin:52px 0 6px;}
+  .group-label span{color:#a7a99f;}
+  .group-label:first-of-type{margin-top:8px;}
+
+  .proj{display:grid;grid-template-columns:1fr 300px;gap:20px 44px;padding:30px 0;
+    border-bottom:1px solid var(--line);align-items:start;}
+  .proj:hover .pt{color:var(--accent);}
+  .pt{font-size:1.45rem;font-weight:700;letter-spacing:-.015em;margin:0 0 6px;transition:color .18s;}
+  .pmeta{font-family:var(--mono);font-size:.72rem;text-transform:uppercase;letter-spacing:.1em;color:var(--slate);margin-bottom:14px;}
+  .pmeta b{color:var(--ink);font-weight:600;}
+  .pdesc{color:#3a3c41;max-width:60ch;margin:0;}
+  .tags{display:flex;flex-wrap:wrap;gap:7px;align-content:flex-start;}
+  .chip{font-family:var(--mono);font-size:.7rem;letter-spacing:.03em;color:var(--slate);
+    border:1px solid var(--line);padding:5px 9px;background:var(--paper-2);white-space:nowrap;}
+  @media(max-width:760px){.proj{grid-template-columns:1fr;gap:16px;}.tags{margin-top:2px;}}
+
+  /* ---------- product cards ---------- */
+  .cards{display:grid;grid-template-columns:1fr 1fr;gap:1px;background:var(--line);border:1px solid var(--line);margin-top:8px;}
+  .card{background:var(--paper);padding:26px 26px 24px;display:flex;flex-direction:column;gap:12px;transition:background .18s;}
+  .card:hover{background:var(--paper-2);}
+  .card .ct{font-size:1.2rem;font-weight:700;letter-spacing:-.01em;margin:0;display:flex;justify-content:space-between;align-items:baseline;gap:10px;}
+  .card .ct .yr{font-family:var(--mono);font-size:.72rem;color:var(--slate);font-weight:400;}
+  .card p{margin:0;color:#3a3c41;font-size:.95rem;}
+  .card .tags{margin-top:auto;padding-top:4px;}
+  @media(max-width:680px){.cards{grid-template-columns:1fr;}}
+
+  /* ---------- about + toolkit ---------- */
+  .split{display:grid;grid-template-columns:1.15fr .85fr;gap:60px;}
+  @media(max-width:820px){.split{grid-template-columns:1fr;gap:44px;}}
+  .about p{font-size:1.12rem;line-height:1.7;color:#2c2e33;margin:0 0 18px;max-width:56ch;}
+  .about p.body-lead::first-letter{font-size:3.1rem;font-weight:800;float:left;line-height:.8;padding:6px 12px 0 0;color:var(--accent);}
+  .facts{font-family:var(--mono);font-size:.82rem;border-top:1px solid var(--line);margin-top:8px;}
+  .facts div{display:flex;justify-content:space-between;gap:16px;padding:13px 0;border-bottom:1px solid var(--line);}
+  .facts dt{color:var(--slate);text-transform:uppercase;letter-spacing:.08em;font-size:.72rem;}
+  .facts dd{margin:0;text-align:right;}
+
+  .kit{display:flex;flex-direction:column;gap:22px;}
+  .kit-row .kl{font-family:var(--mono);font-size:.72rem;text-transform:uppercase;letter-spacing:.14em;color:var(--accent);margin-bottom:10px;}
+  .kit-row .tags{gap:8px;}
+
+  /* ---------- contact ---------- */
+  .contact{background:var(--ink);color:var(--paper);border-bottom:0;}
+  .contact h2{color:var(--paper);}
+  .contact .eyebrow{color:var(--accent-lo);}
+  .contact .eyebrow::before{background:var(--accent-lo);}
+  .clinks{display:flex;flex-direction:column;gap:2px;margin-top:24px;}
+  .clink{display:flex;align-items:center;justify-content:space-between;gap:20px;padding:22px 4px;
+    border-top:1px solid var(--line-dk);text-decoration:none;transition:.2s;}
+  .clink:last-child{border-bottom:1px solid var(--line-dk);}
+  .clink .lbl{font-family:var(--mono);font-size:.72rem;text-transform:uppercase;letter-spacing:.14em;color:var(--paper-dim);}
+  .clink .val{font-size:clamp(1.15rem,2.4vw,1.7rem);font-weight:700;letter-spacing:-.02em;transition:.2s;}
+  .clink:hover{padding-left:14px;}
+  .clink:hover .val{color:var(--accent-lo);}
+  .clink .arw{margin-left:auto;color:var(--slate);transition:.2s;}
+  .clink:hover .arw{color:var(--accent-lo);transform:translateX(4px);}
+
+  footer{background:var(--ink);color:var(--paper-dim);font-family:var(--mono);font-size:.72rem;
+    letter-spacing:.06em;padding:30px 0 40px;}
+  footer .wrap{display:flex;justify-content:space-between;flex-wrap:wrap;gap:10px;}
+
+  /* ---------- reveal (motion opt-in) ---------- */
+  body.anim .reveal{opacity:0;transform:translateY(16px);transition:opacity .6s ease,transform .6s ease;}
+  body.anim .reveal.in{opacity:1;transform:none;}
+  @media(prefers-reduced-motion:reduce){.greet .gw{transition:none;}}
+</style>
+
+<header class="bar">
+  <div class="wrap">
+    <div class="mark">Adrián Nieto<b>.</b></div>
+    <div class="bar-right">
+      <nav class="nav" aria-label="Primary">
+        <a href="#work" data-i18n="navWork">Work</a>
+        <a href="#about" data-i18n="navAbout">About</a>
+        <a href="#toolkit" data-i18n="navToolkit">Toolkit</a>
+        <a href="#contact" data-i18n="navContact">Contact</a>
+      </nav>
+      <div class="langtoggle" role="group" aria-label="Language">
+        <button type="button" data-l="en" class="on" aria-pressed="true">EN</button>
+        <button type="button" data-l="es" aria-pressed="false">ES</button>
+      </div>
+    </div>
+  </div>
+</header>
+
+<section class="hero" style="border-bottom:0;padding:0;">
+  <div class="wrap">
+    <p class="greet"><span class="dot" aria-hidden="true"></span><span data-i18n="greetLabel">greeting:</span> <span class="gw" id="greet">Hola</span><span data-i18n="greetTail" aria-hidden="true">— in one of 14+ languages I localize</span></p>
+    <h1 class="head" data-i18n="heroHead">I turn data into decisions, then <em>build</em> the tools that act on them.</h1>
+    <p class="lede" data-i18n="heroLede">Business analyst and builder. I lead content &amp; business intelligence at <b>Legends of Learning</b>, where BI analysis meets applied LLM engineering — recently localizing a K-8 platform into <span class="u">14+ languages</span> and shipping AI systems that produce content at scale.</p>
+    <div class="cta">
+      <a class="btn solid" href="#work" data-i18n="ctaWork">See selected work</a>
+      <a class="btn" href="#contact" data-i18n="ctaContact">Get in touch</a>
+    </div>
+    <div class="readout tnum">
+      <div class="stat"><div class="n">14<span>+</span></div><div class="l" data-i18n="stat1">Languages localized with LLMs</div></div>
+      <div class="stat"><div class="n" data-i18n="statN2">Millions</div><div class="l" data-i18n="stat2">AI translations shipped</div></div>
+      <div class="stat"><div class="n">30<span>+</span></div><div class="l" data-i18n="stat3">Educational games launched</div></div>
+      <div class="stat"><div class="n">4</div><div class="l" data-i18n="stat4">Business areas powered by BI</div></div>
+    </div>
+  </div>
+</section>
+
+<section id="work">
+  <div class="wrap">
+    <p class="eyebrow reveal" data-i18n="workEyebrow">Selected Work</p>
+    <h2 class="sec reveal" data-i18n="workH2">Analysis that ships as product.</h2>
+    <p class="sec-note reveal" data-i18n="workNote">A cross-section of what I build — from LLM systems and analytics to full production web apps. Grouped by what they do, not when they happened.</p>
+
+    <div class="group-label reveal"><span data-i18n="grpAI">AI Systems</span> <span>Legends of Learning</span></div>
+
+    <article class="proj reveal">
+      <div>
+        <h3 class="pt" data-i18n="p1t">Multilingual LLM Translation Pipeline</h3>
+        <div class="pmeta" data-i18n="p1m"><b>Design &amp; build</b> — Global Content &amp; BI Lead</div>
+        <p class="pdesc" data-i18n="p1d">A multi-provider pipeline that localizes the entire platform — UI text, learning objectives, questions, answers and explanations — into 14+ languages, generating millions of translations at a fraction of traditional cost, with a review UI for human-in-the-loop QA.</p>
+      </div>
+      <div class="tags">
+        <span class="chip">OpenAI Batch API</span><span class="chip">Claude</span><span class="chip">Gemini</span>
+        <span class="chip">Python</span><span class="chip">Next.js</span><span class="chip">Postgres</span>
+      </div>
+    </article>
+
+    <article class="proj reveal">
+      <div>
+        <h3 class="pt" data-i18n="p2t">AI Content-Generation Suite</h3>
+        <div class="pmeta" data-i18n="p2m"><b>Design &amp; build</b> — Applied LLM tooling</div>
+        <p class="pdesc" data-i18n="p2d">Tools that produce standards-aligned educational material at scale: grade-differentiated NGSS/CCSS reading articles (K-8), bulk multiple-choice question generation, and a Gemini-powered video-to-worksheet generator that outputs branded worksheets, answer keys and PDFs.</p>
+      </div>
+      <div class="tags">
+        <span class="chip">Gemini</span><span class="chip">OpenAI</span><span class="chip">Python / Flask</span>
+        <span class="chip">Next.js</span><span class="chip">Puppeteer</span>
+      </div>
+    </article>
+
+    <article class="proj reveal">
+      <div>
+        <h3 class="pt" data-i18n="p3t">Autonomous Game-QA Agent</h3>
+        <div class="pmeta" data-i18n="p3m"><b>Prototype</b> — Vision-driven automation</div>
+        <p class="pdesc" data-i18n="p3d">An agent that autonomously plays and validates canvas-only WebGL educational minigames using a screenshot → reason → act loop powered by vision — no DOM to hook into. Handles difficulty tiers from quizzes to real-time play.</p>
+      </div>
+      <div class="tags">
+        <span class="chip">Anthropic Computer Use</span><span class="chip">Vision LLM</span><span class="chip">Playwright</span>
+      </div>
+    </article>
+
+    <div class="group-label reveal"><span data-i18n="grpData">Data &amp; Business Intelligence</span> <span>Legends of Learning</span></div>
+
+    <article class="proj reveal">
+      <div>
+        <h3 class="pt" data-i18n="p4t">Cross-Team Analytics &amp; Dashboards</h3>
+        <div class="pmeta" data-i18n="p4m"><b>BI Data Analyst</b> — Marketing · Sales · Curriculum · Marketplace</div>
+        <p class="pdesc" data-i18n="p4d">Collected, modeled and cross-referenced data across four business areas with SQL and ClickHouse; built decision-making dashboards in Mode; ran benchmarking on rating, popularity, playtime and turnover to surface strategies for the leadership team.</p>
+      </div>
+      <div class="tags">
+        <span class="chip">SQL</span><span class="chip">ClickHouse</span><span class="chip">Mode</span><span class="chip">Heap</span><span class="chip">Python</span>
+      </div>
+    </article>
+
+    <article class="proj reveal">
+      <div>
+        <h3 class="pt" data-i18n="p5t">Progression Model &amp; No-Code Internal Tools</h3>
+        <div class="pmeta" data-i18n="p5m"><b>Business Development Lead</b> — Internal tooling</div>
+        <p class="pdesc" data-i18n="p5d">Built an educational progression model and internal tools with Python, Retool, SQL and JavaScript to cut query times and personalize learning planning. Supported the launch of 30+ games, including collaborations with Angry Birds and Rube Goldberg.</p>
+      </div>
+      <div class="tags">
+        <span class="chip">Retool</span><span class="chip">Python</span><span class="chip">SQL</span><span class="chip">JavaScript</span>
+      </div>
+    </article>
+
+    <div class="group-label reveal"><span data-i18n="grpProd">Products Shipped</span> <span data-i18n="grpProdSub">Independent &amp; freelance</span></div>
+
+    <div class="cards reveal">
+      <div class="card">
+        <h3 class="ct">Milian Editores <span class="yr">2025</span></h3>
+        <p data-i18n="c1d">Website and online bookstore for an independent Mexican publishing house — including a WordPress-to-Payload migration and a complete Mexican checkout.</p>
+        <div class="tags">
+          <span class="chip">Next.js</span><span class="chip">Payload CMS</span><span class="chip">Neon</span>
+          <span class="chip">MercadoPago</span><span class="chip">Skydropx</span><span class="chip">SEPOMEX</span>
+        </div>
+      </div>
+      <div class="card">
+        <h3 class="ct">Maldecidos <span class="yr">2025</span></h3>
+        <p data-i18n="c2d">A Mexican e-commerce bookstore — catalog, publishers and orders — with signed payment webhooks, shipping labels and postal-code autocomplete.</p>
+        <div class="tags">
+          <span class="chip">Next.js</span><span class="chip">Payload CMS</span><span class="chip">MercadoPago</span>
+          <span class="chip">Skydropx</span><span class="chip">Vercel</span>
+        </div>
+      </div>
+      <div class="card">
+        <h3 class="ct"><span data-i18n="c3t">Nutrióloga CMS Site</span> <span class="yr">2025</span></h3>
+        <p data-i18n="c3d">A fully self-serve website for a nutritionist — services, blog and testimonials — with cached server components and one-save content revalidation.</p>
+        <div class="tags">
+          <span class="chip">Next.js</span><span class="chip">Payload CMS</span><span class="chip">Neon</span><span class="chip">Vercel</span>
+        </div>
+      </div>
+      <div class="card">
+        <h3 class="ct"><span data-i18n="c4t">Print-Cost Quoter</span> <span class="yr">2025</span></h3>
+        <p data-i18n="c4d">An internal tool that computes book-printing quotes from Google Sheets leads and versioned pricing tables, exporting branded quotes to Google Docs and PDF.</p>
+        <div class="tags">
+          <span class="chip">Next.js</span><span class="chip">Google Sheets API</span><span class="chip">Supabase</span>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="about">
+  <div class="wrap split">
+    <div class="about">
+      <p class="eyebrow reveal" data-i18n="aboutEyebrow">About</p>
+      <p class="body-lead reveal" data-i18n="aboutP1">Economist by training (UNAM), business analyst and builder by practice. I like being where data turns into decisions — and then building the thing that acts on the decision.</p>
+      <p class="reveal" data-i18n="aboutP2">At Legends of Learning I lead content and business intelligence, the point where analysis and AI engineering meet: turning data into strategy, then shipping the systems behind it — from LLM pipelines that localize a K-8 platform into 14+ languages to internal tooling and full production web products. On the side I build and ship websites and Mexican e-commerce, and I founded an initiative bringing educational workshops and resources to girls and adolescent survivors of violence in Guanajuato.</p>
+    </div>
+    <div>
+      <dl class="facts reveal">
+        <div><dt data-i18n="fNow">Now</dt><dd data-i18n="fNowV">Global Content &amp; BI Lead,<br>Legends of Learning</dd></div>
+        <div><dt data-i18n="fBased">Based in</dt><dd data-i18n="fBasedV">Mexico</dd></div>
+        <div><dt data-i18n="fLang">Languages</dt><dd data-i18n="fLangV">Spanish (native) · English (C2)</dd></div>
+        <div><dt data-i18n="fFocus">Focus</dt><dd data-i18n="fFocusV">BI · Applied LLMs · Full-stack</dd></div>
+        <div><dt data-i18n="fOff">Off the clock</dt><dd data-i18n="fOffV">Founder, education &amp;<br>social-impact initiative</dd></div>
+      </dl>
+    </div>
+  </div>
+</section>
+
+<section id="toolkit">
+  <div class="wrap">
+    <p class="eyebrow reveal" data-i18n="kitEyebrow">Toolkit</p>
+    <h2 class="sec reveal" data-i18n="kitH2">What I build with.</h2>
+    <div class="sec-note reveal" data-i18n="kitNote">The stack behind the work above.</div>
+    <div class="kit">
+      <div class="kit-row reveal"><div class="kl" data-i18n="kl1">Data &amp; BI</div><div class="tags">
+        <span class="chip">SQL</span><span class="chip">PostgreSQL</span><span class="chip">ClickHouse</span><span class="chip">Mode</span><span class="chip">Heap</span><span class="chip">Retool</span><span class="chip" data-i18n="chipExcel">Advanced Excel</span></div></div>
+      <div class="kit-row reveal"><div class="kl" data-i18n="kl2">AI &amp; LLMs</div><div class="tags">
+        <span class="chip">OpenAI</span><span class="chip">Anthropic Claude</span><span class="chip">Google Gemini</span><span class="chip">Prompt engineering</span><span class="chip" data-i18n="chipBatch">Batch inference</span><span class="chip">Computer Use</span></div></div>
+      <div class="kit-row reveal"><div class="kl" data-i18n="kl3">Build</div><div class="tags">
+        <span class="chip">Next.js</span><span class="chip">React</span><span class="chip">TypeScript</span><span class="chip">Node.js</span><span class="chip">Payload CMS</span><span class="chip">Neon</span><span class="chip">Supabase</span><span class="chip">GraphQL</span><span class="chip">Vercel</span></div></div>
+      <div class="kit-row reveal"><div class="kl" data-i18n="kl4">Commerce (MX)</div><div class="tags">
+        <span class="chip">MercadoPago</span><span class="chip">Skydropx</span><span class="chip">SEPOMEX</span><span class="chip">Resend</span></div></div>
+      <div class="kit-row reveal"><div class="kl" data-i18n="kl5">Ways of working</div><div class="tags">
+        <span class="chip">Design Thinking</span><span class="chip">Scrum</span><span class="chip">Notion</span><span class="chip">Jira</span><span class="chip">Trello</span></div></div>
+    </div>
+  </div>
+</section>
+
+<section id="contact" class="contact">
+  <div class="wrap">
+    <p class="eyebrow reveal" data-i18n="contactEyebrow">Contact</p>
+    <h2 class="sec reveal" data-i18n="contactH2">Let's build something.</h2>
+    <p class="sec-note reveal" style="color:#b9bbb2;" data-i18n="contactNote">Open to work at the intersection of data, AI and product.</p>
+    <div class="clinks reveal">
+      <a class="clink" href="mailto:adrian.nieto.villanueva@gmail.com">
+        <span class="lbl" data-i18n="lblEmail">Email</span><span class="val">adrian.nieto.villanueva@gmail.com</span><span class="arw" aria-hidden="true">→</span>
+      </a>
+      <a class="clink" href="https://www.linkedin.com/in/adrian-nieto-villanueva/" target="_blank" rel="noopener">
+        <span class="lbl">LinkedIn</span><span class="val">in/adrian-nieto-villanueva</span><span class="arw" aria-hidden="true">→</span>
+      </a>
+    </div>
+  </div>
+</section>
+
+<footer>
+  <div class="wrap">
+    <span>© 2026 Adrián Nieto Villanueva</span>
+    <span data-i18n="footerTag">Business Intelligence · AI Builder · Mexico</span>
+  </div>
+</footer>
+
+<script>
+  // ---------- i18n dictionary ----------
+  var I18N={
+    navWork:{en:"Work",es:"Trabajo"},
+    navAbout:{en:"About",es:"Perfil"},
+    navToolkit:{en:"Toolkit",es:"Herramientas"},
+    navContact:{en:"Contact",es:"Contacto"},
+    greetLabel:{en:"greeting:",es:"saludo:"},
+    greetTail:{en:"— in one of 14+ languages I localize",es:"— en uno de los 14+ idiomas que traduzco"},
+    heroHead:{en:"I turn data into decisions, then <em>build</em> the tools that act on them.",es:"Convierto datos en decisiones y luego <em>construyo</em> las herramientas que las ejecutan."},
+    heroLede:{
+      en:'Business analyst and builder. I lead content &amp; business intelligence at <b>Legends of Learning</b>, where BI analysis meets applied LLM engineering — recently localizing a K-8 platform into <span class="u">14+ languages</span> and shipping AI systems that produce content at scale.',
+      es:'Analista de negocio y builder. Lidero contenido e inteligencia de negocio en <b>Legends of Learning</b>, donde el análisis de BI se encuentra con la ingeniería aplicada de LLMs — recientemente localizando una plataforma K-8 a <span class="u">14+ idiomas</span> y entregando sistemas de IA que producen contenido a escala.'
+    },
+    ctaWork:{en:"See selected work",es:"Ver trabajo seleccionado"},
+    ctaContact:{en:"Get in touch",es:"Hablemos"},
+    statN2:{en:"Millions",es:"Millones"},
+    stat1:{en:"Languages localized with LLMs",es:"Idiomas localizados con LLMs"},
+    stat2:{en:"AI translations shipped",es:"Traducciones con IA entregadas"},
+    stat3:{en:"Educational games launched",es:"Juegos educativos lanzados"},
+    stat4:{en:"Business areas powered by BI",es:"Áreas de negocio potenciadas por BI"},
+    workEyebrow:{en:"Selected Work",es:"Trabajo Seleccionado"},
+    workH2:{en:"Analysis that ships as product.",es:"Análisis que se entrega como producto."},
+    workNote:{
+      en:"A cross-section of what I build — from LLM systems and analytics to full production web apps. Grouped by what they do, not when they happened.",
+      es:"Una muestra de lo que construyo — desde sistemas de LLM y analítica hasta aplicaciones web en producción. Agrupado por lo que hacen, no por cuándo ocurrieron."
+    },
+    grpAI:{en:"AI Systems",es:"Sistemas de IA"},
+    grpData:{en:"Data &amp; Business Intelligence",es:"Datos e Inteligencia de Negocio"},
+    grpProd:{en:"Products Shipped",es:"Productos Entregados"},
+    grpProdSub:{en:"Independent &amp; freelance",es:"Independiente y freelance"},
+    p1t:{en:"Multilingual LLM Translation Pipeline",es:"Pipeline de Traducción Multilingüe con LLMs"},
+    p1m:{en:"<b>Design &amp; build</b> — Global Content &amp; BI Lead",es:"<b>Diseño y desarrollo</b> — Líder Global de Contenido y BI"},
+    p1d:{
+      en:"A multi-provider pipeline that localizes the entire platform — UI text, learning objectives, questions, answers and explanations — into 14+ languages, generating millions of translations at a fraction of traditional cost, with a review UI for human-in-the-loop QA.",
+      es:"Un pipeline multi-proveedor que localiza toda la plataforma — texto de UI, objetivos de aprendizaje, preguntas, respuestas y explicaciones — a 14+ idiomas, generando millones de traducciones a una fracción del costo tradicional, con una interfaz de revisión para QA con humano en el ciclo."
+    },
+    p2t:{en:"AI Content-Generation Suite",es:"Suite de Generación de Contenido con IA"},
+    p2m:{en:"<b>Design &amp; build</b> — Applied LLM tooling",es:"<b>Diseño y desarrollo</b> — Herramientas de LLM aplicadas"},
+    p2d:{
+      en:"Tools that produce standards-aligned educational material at scale: grade-differentiated NGSS/CCSS reading articles (K-8), bulk multiple-choice question generation, and a Gemini-powered video-to-worksheet generator that outputs branded worksheets, answer keys and PDFs.",
+      es:"Herramientas que producen material educativo alineado a estándares a escala: artículos de lectura diferenciados por grado (NGSS/CCSS, K-8), generación masiva de preguntas de opción múltiple y un generador de video-a-worksheet con Gemini que entrega worksheets con marca, claves de respuesta y PDFs."
+    },
+    p3t:{en:"Autonomous Game-QA Agent",es:"Agente Autónomo de QA de Juegos"},
+    p3m:{en:"<b>Prototype</b> — Vision-driven automation",es:"<b>Prototipo</b> — Automatización basada en visión"},
+    p3d:{
+      en:"An agent that autonomously plays and validates canvas-only WebGL educational minigames using a screenshot → reason → act loop powered by vision — no DOM to hook into. Handles difficulty tiers from quizzes to real-time play.",
+      es:"Un agente que juega y valida de forma autónoma minijuegos educativos WebGL (solo canvas) con un ciclo captura → razonar → actuar impulsado por visión — sin DOM del cual engancharse. Maneja niveles de dificultad desde quizzes hasta juego en tiempo real."
+    },
+    p4t:{en:"Cross-Team Analytics &amp; Dashboards",es:"Analítica y Dashboards Cross-Team"},
+    p4m:{en:"<b>BI Data Analyst</b> — Marketing · Sales · Curriculum · Marketplace",es:"<b>Analista de Datos BI</b> — Marketing · Ventas · Currículo · Marketplace"},
+    p4d:{
+      en:"Collected, modeled and cross-referenced data across four business areas with SQL and ClickHouse; built decision-making dashboards in Mode; ran benchmarking on rating, popularity, playtime and turnover to surface strategies for the leadership team.",
+      es:"Recopilé, modelé y crucé datos de cuatro áreas de negocio con SQL y ClickHouse; construí dashboards para la toma de decisiones en Mode; realicé benchmarking sobre calificación, popularidad, tiempo de juego y rotación para proponer estrategias al equipo directivo."
+    },
+    p5t:{en:"Progression Model &amp; No-Code Internal Tools",es:"Modelo de Progresión y Herramientas Internas No-Code"},
+    p5m:{en:"<b>Business Development Lead</b> — Internal tooling",es:"<b>Líder de Desarrollo de Negocio</b> — Herramientas internas"},
+    p5d:{
+      en:"Built an educational progression model and internal tools with Python, Retool, SQL and JavaScript to cut query times and personalize learning planning. Supported the launch of 30+ games, including collaborations with Angry Birds and Rube Goldberg.",
+      es:"Construí un modelo de progresión educativa y herramientas internas con Python, Retool, SQL y JavaScript para reducir tiempos de consulta y personalizar la planeación del aprendizaje. Apoyé el lanzamiento de 30+ juegos, incluyendo colaboraciones con Angry Birds y Rube Goldberg."
+    },
+    c1d:{
+      en:"Website and online bookstore for an independent Mexican publishing house — including a WordPress-to-Payload migration and a complete Mexican checkout.",
+      es:"Sitio web y librería online para una editorial independiente mexicana — incluyendo una migración de WordPress a Payload y un checkout mexicano completo."
+    },
+    c2d:{
+      en:"A Mexican e-commerce bookstore — catalog, publishers and orders — with signed payment webhooks, shipping labels and postal-code autocomplete.",
+      es:"Una librería e-commerce mexicana — catálogo, editoriales y pedidos — con webhooks de pago firmados, guías de envío y autocompletado de código postal."
+    },
+    c3t:{en:"Nutrióloga CMS Site",es:"Sitio CMS Nutrióloga"},
+    c3d:{
+      en:"A fully self-serve website for a nutritionist — services, blog and testimonials — with cached server components and one-save content revalidation.",
+      es:"Un sitio totalmente autogestionable para una nutrióloga — servicios, blog y testimonios — con server components cacheados y revalidación de contenido al guardar."
+    },
+    c4t:{en:"Print-Cost Quoter",es:"Cotizador de Impresión"},
+    c4d:{
+      en:"An internal tool that computes book-printing quotes from Google Sheets leads and versioned pricing tables, exporting branded quotes to Google Docs and PDF.",
+      es:"Una herramienta interna que calcula cotizaciones de impresión de libros a partir de leads en Google Sheets y tablas de precios versionadas, exportando cotizaciones con marca a Google Docs y PDF."
+    },
+    aboutEyebrow:{en:"About",es:"Perfil"},
+    aboutP1:{
+      en:"Economist by training (UNAM), business analyst and builder by practice. I like being where data turns into decisions — and then building the thing that acts on the decision.",
+      es:"Economista de formación (UNAM), analista de negocio y builder de práctica. Me gusta estar donde los datos se convierten en decisiones — y luego construir lo que ejecuta esa decisión."
+    },
+    aboutP2:{
+      en:"At Legends of Learning I lead content and business intelligence, the point where analysis and AI engineering meet: turning data into strategy, then shipping the systems behind it — from LLM pipelines that localize a K-8 platform into 14+ languages to internal tooling and full production web products. On the side I build and ship websites and Mexican e-commerce, and I founded an initiative bringing educational workshops and resources to girls and adolescent survivors of violence in Guanajuato.",
+      es:"En Legends of Learning lidero contenido e inteligencia de negocio, el punto donde el análisis y la ingeniería de IA se encuentran: convertir datos en estrategia y luego entregar los sistemas detrás — desde pipelines de LLM que localizan una plataforma K-8 a 14+ idiomas hasta herramientas internas y productos web en producción. En paralelo construyo y publico sitios web y e-commerce mexicano, y fundé una iniciativa que lleva talleres y recursos educativos a niñas y adolescentes sobrevivientes de violencia en Guanajuato."
+    },
+    fNow:{en:"Now",es:"Actualmente"},
+    fNowV:{en:"Global Content &amp; BI Lead,<br>Legends of Learning",es:"Líder Global de Contenido y BI,<br>Legends of Learning"},
+    fBased:{en:"Based in",es:"Ubicación"},
+    fBasedV:{en:"Mexico",es:"México"},
+    fLang:{en:"Languages",es:"Idiomas"},
+    fLangV:{en:"Spanish (native) · English (C2)",es:"Español (nativo) · Inglés (C2)"},
+    fFocus:{en:"Focus",es:"Enfoque"},
+    fFocusV:{en:"BI · Applied LLMs · Full-stack",es:"BI · LLMs aplicados · Full-stack"},
+    fOff:{en:"Off the clock",es:"Fuera del trabajo"},
+    fOffV:{en:"Founder, education &amp;<br>social-impact initiative",es:"Fundador, iniciativa educativa<br>y de impacto social"},
+    kitEyebrow:{en:"Toolkit",es:"Herramientas"},
+    kitH2:{en:"What I build with.",es:"Con qué construyo."},
+    kitNote:{en:"The stack behind the work above.",es:"El stack detrás del trabajo de arriba."},
+    kl1:{en:"Data &amp; BI",es:"Datos y BI"},
+    kl2:{en:"AI &amp; LLMs",es:"IA y LLMs"},
+    kl3:{en:"Build",es:"Desarrollo"},
+    kl4:{en:"Commerce (MX)",es:"Comercio (MX)"},
+    kl5:{en:"Ways of working",es:"Formas de trabajo"},
+    chipExcel:{en:"Advanced Excel",es:"Excel avanzado"},
+    chipBatch:{en:"Batch inference",es:"Inferencia por batches"},
+    contactEyebrow:{en:"Contact",es:"Contacto"},
+    contactH2:{en:"Let's build something.",es:"Construyamos algo."},
+    contactNote:{en:"Open to work at the intersection of data, AI and product.",es:"Abierto a oportunidades en la intersección de datos, IA y producto."},
+    lblEmail:{en:"Email",es:"Correo"},
+    footerTag:{en:"Business Intelligence · AI Builder · Mexico",es:"Business Intelligence · AI Builder · México"}
+  };
+
+  function applyLang(l){
+    document.querySelectorAll("[data-i18n]").forEach(function(n){
+      var k=n.getAttribute("data-i18n");
+      if(I18N[k]&&I18N[k][l]!=null) n.innerHTML=I18N[k][l];
+    });
+    document.documentElement.setAttribute("lang",l);
+    document.querySelectorAll(".langtoggle button").forEach(function(b){
+      var on=b.getAttribute("data-l")===l;
+      b.classList.toggle("on",on);
+      b.setAttribute("aria-pressed",on?"true":"false");
+    });
+    try{localStorage.setItem("anlang",l);}catch(e){}
+  }
+
+  (function(){
+    var saved=null;
+    try{saved=localStorage.getItem("anlang");}catch(e){}
+    var nav=(navigator.language||"en").toLowerCase();
+    var initl=saved||(nav.indexOf("es")===0?"es":"en");
+    document.querySelectorAll(".langtoggle button").forEach(function(b){
+      b.addEventListener("click",function(){applyLang(b.getAttribute("data-l"));});
+    });
+    applyLang(initl);
+  })();
+
+  // ---------- Multilingual greeting — the work, made visible ----------
+  (function(){
+    var greetings=["Hola","Hello","Bonjour","Hallo","Olá","Ciao","Cześć","Merhaba",
+      "مرحبا","नमस्ते","こんにちは","안녕하세요","你好","Привет","Xin chào","Hej"];
+    var el=document.getElementById("greet");
+    if(!el)return;
+    var reduce=window.matchMedia&&window.matchMedia("(prefers-reduced-motion:reduce)").matches;
+    if(reduce){el.textContent="Hola";return;}
+    var i=0;
+    setInterval(function(){
+      el.style.opacity="0";
+      setTimeout(function(){
+        i=(i+1)%greetings.length;
+        el.textContent=greetings[i];
+        el.style.opacity="1";
+      },340);
+    },2100);
+  })();
+
+  // ---------- Scroll reveal — opt-in, never hides content without motion/JS ----------
+  (function(){
+    var reduce=window.matchMedia&&window.matchMedia("(prefers-reduced-motion:reduce)").matches;
+    if(reduce||!("IntersectionObserver" in window))return;
+    document.body.classList.add("anim");
+    var io=new IntersectionObserver(function(entries){
+      entries.forEach(function(e){if(e.isIntersecting){e.target.classList.add("in");io.unobserve(e.target);}});
+    },{threshold:.12,rootMargin:"0px 0px -8% 0px"});
+    document.querySelectorAll(".reveal").forEach(function(n){io.observe(n);});
+  })();
+</script>
+</body>
+</html>
